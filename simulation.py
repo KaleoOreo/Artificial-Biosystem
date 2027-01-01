@@ -1,15 +1,9 @@
-import random
-
 def next_step(energy, age, metabolic_cost, food_available):
-    if food_available == False:
-        energy = energy - metabolic_cost
+    energy -= metabolic_cost
 
-    if food_available == True:
-        energy_gain = random.randint(10, 50)
-        energy = energy + energy_gain - metabolic_cost
+    if food_available:
+        energy += 3
 
-    age = age + 1 
+    age += 1
 
-    return (energy, age, metabolic_cost)
-
-
+    return energy, age, metabolic_cost
